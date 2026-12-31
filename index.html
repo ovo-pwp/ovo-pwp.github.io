@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>小白的作品集 · 数据分析与 Web 开发</title>
-  <meta name="description" content="小白（ovo-pwp）的作品集。探索销售预测、共享单车、电商分层和校园数据四个交互看板，以及全栈应用心屿。">
+  <meta name="description" content="小白（ovo-pwp）的作品集。体验应收回款看板、ACP Room 协作演示、心屿和四个数据分析项目。">
   <meta name="theme-color" content="#fbf9f1">
   <meta property="og:title" content="小白的作品集 · ovo-pwp">
-  <meta property="og:description" content="四个交互看板，一座心情小岛。打开作品，查看分析过程和源码。">
+  <meta property="og:description" content="从应收回款到多代理协作，七个项目都可以打开体验、查看思路与源码。">
   <meta property="og:image" content="https://ovo-pwp.github.io/assets/social.jpg">
   <meta property="og:url" content="https://ovo-pwp.github.io/">
   <meta name="twitter:card" content="summary_large_image">
@@ -52,7 +52,7 @@
       <div class="hello">
         <div class="overline"><span></span>数据分析　/　Web 开发</div>
         <h1 id="hi">你好，我是<span>小白<svg viewBox="0 0 170 18" aria-hidden="true"><path d="M4 15 Q54 -1 165 9 Q99 6 34 15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><i>。</i></h1>
-        <p>我用 Python 和 SQL 分析数据，用 Vue 和 Java 开发应用。<span>这里有四个交互看板，还有一座记录心情的小岛。</span></p>
+        <p>我用 Python 和 SQL 分析数据，用 Vue 和 Java 开发应用。<span>从应收回款到多代理协作，这里有七个可以体验的项目。</span></p>
         <div class="hero-links">
           <a href="#projects" class="primary">浏览作品 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="#about">了解我 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
@@ -62,80 +62,80 @@
     </section>
     <section class="wrap works" id="projects" aria-labelledby="work-title">
       <div class="section-head">
-        <h2 id="work-title">精选作品<span id="count" aria-hidden="true">05</span></h2>
+        <h2 id="work-title">精选作品<span id="count" aria-hidden="true">07</span></h2>
         <div class="filters" role="group" aria-label="按作品类型筛选" hidden>
           <button type="button" data-filter="all" aria-pressed="true">全部</button>
           <button type="button" data-filter="analysis" aria-pressed="false">数据分析</button>
           <button type="button" data-filter="visual" aria-pressed="false">交互看板</button>
-          <button type="button" data-filter="app" aria-pressed="false">全栈应用</button>
+          <button type="button" data-filter="app" aria-pressed="false">应用与工具</button>
         </div>
       </div>
       <span class="visually-hidden" aria-live="polite" id="result"></span>
       <div class="grid">
-        <article class="project sales-forecasting" data-type="analysis" data-slug="sales-forecasting">
+        <article class="project cloud-dashboard" data-type="app" data-slug="cloud-dashboard">
           <div class="cover">
-            <img src="assets/sales-forecasting.svg" alt="" width="640" height="410">
-            <span>数据分析</span>
+            <img src="assets/cloud-dashboard.svg" alt="" width="640" height="410">
+            <span>业务应用</span>
           </div>
           <div class="inside">
-            <h3>电商订单量预测</h3>
-            <p>年末订单突然增多，简单的增长趋势能跟上吗？用同一段时间的数据，比较两种方法的预测误差。</p>
-            <div class="chips"><span>Python</span><span>SQL</span><span>回归分析</span></div>
+            <h3>应收回款看板</h3>
+            <p>把开票、回款和跟进记录放到一起，从部门余额一路查到具体单据。</p>
+            <div class="chips"><span>Vue 3</span><span>Express</span><span>PostgreSQL</span></div>
             <div class="actions">
-              <button type="button" class="more" aria-label="查看电商订单量预测详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
-              <a class="live" href="https://ovo-pwp.github.io/sales-forecasting/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
-              <a class="source" href="https://github.com/ovo-pwp/sales-forecasting" target="_blank" rel="noopener noreferrer" aria-label="查看电商订单量预测源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+              <button type="button" class="more" aria-label="查看应收回款看板详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="demos/receivables.html" target="_blank" rel="noopener noreferrer">体验示例 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/cloud-dashboard" target="_blank" rel="noopener noreferrer" aria-label="查看应收回款看板源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
             </div>
           </div>
           <template>
             <div class="modal-copy">
-              <span class="overline">SALES FORECASTING</span>
-              <h2 id="dialog-title">电商订单量预测</h2>
-              <p>我用 2016 年 1 月至 2020 年 6 月的订单拟合线性趋势，把最后 6 个月留给回测。另一种做法更简单，直接用去年同月的订单数作为预测。</p>
-              <dl><div><dt>合成订单</dt><dd>10,000</dd></div><div><dt>数据跨度</dt><dd>60 个月</dd></div><div><dt>去年同月法 MAE</dt><dd>12.50 单</dd></div></dl>
-              <p>这组样本里，去年同月法的月均绝对误差是 12.50 单，线性回归为 22.98 单。11 月的差距尤其明显。样本预设了季节性，这个结果只适用于这次回测。</p>
+              <span class="overline">RECEIVABLES</span>
+              <h2 id="dialog-title">应收回款看板</h2>
+              <p>应收回款工作台把发货、开票和回款放在同一条业务流程里。先比较各部门的未回款和账龄，再点进客户明细，核对尚未结清的单据与跟进记录。</p>
+              <dl><div><dt>示例部门</dt><dd>3 个</dd></div><div><dt>虚构客户</dt><dd>9 位</dd></div><div><dt>演示单据</dt><dd>15 笔</dd></div></dl>
+              <p>这里提供独立的交互示例。可以切换部门、选择账龄、找出待跟进客户。全部金额、客户和单据均为虚构，页面不连接 WPS 或业务数据库。</p>
               <div class="modal-links">
-                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/sales-forecasting/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
-                <a href="https://github.com/ovo-pwp/sales-forecasting" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
-                <a href="https://github.com/ovo-pwp/sales-forecasting/blob/mian/docs/analysis.md" target="_blank" rel="noopener noreferrer">回测说明 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="demos/receivables.html">体验示例 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/cloud-dashboard" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/cloud-dashboard/blob/master/docs/README.md" target="_blank" rel="noopener noreferrer">原项目界面 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
               </div>
             </div>
-            <a class="full-preview" href="assets/sales-forecasting.png" target="_blank" rel="noopener" aria-label="查看电商订单量预测大图">
-              <img src="assets/sales-forecasting.png" alt="电商订单量预测操作界面" width="1490" height="983">
+            <a class="full-preview" href="assets/cloud-dashboard.png" target="_blank" rel="noopener" aria-label="查看应收回款看板大图">
+              <img src="assets/cloud-dashboard.png" alt="应收回款看板操作界面" width="1380" height="860">
             </a>
           </template>
         </article>
 
-        <article class="project bike-share-analysis" data-type="visual" data-slug="bike-share-analysis">
+        <article class="project acp-room" data-type="app" data-slug="acp-room">
           <div class="cover">
-            <img src="assets/bike-share-analysis.svg" alt="" width="640" height="410">
-            <span>交互看板</span>
+            <img src="assets/acp-room.svg" alt="" width="640" height="410">
+            <span>开发工具</span>
           </div>
           <div class="inside">
-            <h3>共享单车骑行分析</h3>
-            <p>把一天拆成 24 个小时，比较工作日与周末的骑行节奏，找出最忙的时段。</p>
-            <div class="chips"><span>Pandas</span><span>Matplotlib</span><span>SVG</span></div>
+            <h3>ACP Room</h3>
+            <p>在一个房间里点名多位编程代理，比较同时回应和逐个接力的不同。</p>
+            <div class="chips"><span>Python</span><span>FastAPI</span><span>WebSocket</span></div>
             <div class="actions">
-              <button type="button" class="more" aria-label="查看共享单车骑行分析详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
-              <a class="live" href="https://ovo-pwp.github.io/bike-share-analysis/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
-              <a class="source" href="https://github.com/ovo-pwp/bike-share-analysis" target="_blank" rel="noopener noreferrer" aria-label="查看共享单车骑行分析源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+              <button type="button" class="more" aria-label="查看ACP Room详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="demos/acp-room.html" target="_blank" rel="noopener noreferrer">模拟协作 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/acp-room" target="_blank" rel="noopener noreferrer" aria-label="查看ACP Room源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
             </div>
           </div>
           <template>
             <div class="modal-copy">
-              <span class="overline">URBAN MOBILITY</span>
-              <h2 id="dialog-title">共享单车骑行分析</h2>
-              <p>先按月份和出发小时聚合行程，再将工作日与周末分别换算为组内占比。这样，即使两组的总行程数不同，也能比较一天里的出行节奏。</p>
-              <dl><div><dt>模拟骑行</dt><dd>10,268</dd></div><div><dt>早晚六小时占比</dt><dd>47.3%</dd></div><div><dt>平均时长</dt><dd>14.47 分钟</dd></div></dl>
-              <p>早上 7 点到 10 点、下午 4 点到 7 点，两个时段合计 4,856 次骑行。看板可以切换用户类型，逐点查看数值。这里的 2017 年数据来自模拟，不能用来估算真实城市的骑行需求。</p>
+              <span class="overline">MULTI-AGENT CHAT</span>
+              <h2 id="dialog-title">ACP Room</h2>
+              <p>ACP Room 通过 Agent Client Protocol 连接本机的编程代理。对话中的点名决定谁接话，多个角色可以在同一轮协作，也可以按顺序接力。</p>
+              <dl><div><dt>示例任务</dt><dd>2 组</dd></div><div><dt>发言方式</dt><dd>2 种</dd></div><div><dt>流程回放</dt><dd>4 步</dd></div></dl>
+              <p>试着选择一个开发任务，切换发言方式，再按步查看谁收到了消息。演示使用预先编写的虚构对话，不启动模型、不执行命令。原项目需要在本机单独安装和授权。</p>
               <div class="modal-links">
-                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/bike-share-analysis/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
-                <a href="https://github.com/ovo-pwp/bike-share-analysis" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
-                <a href="https://github.com/ovo-pwp/bike-share-analysis/blob/main/docs/analysis.md" target="_blank" rel="noopener noreferrer">数据与复算 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="demos/acp-room.html">模拟协作 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/acp-room" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/acp-room/blob/main/README.md" target="_blank" rel="noopener noreferrer">运行说明 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
               </div>
             </div>
-            <a class="full-preview" href="assets/bike-share-analysis.png" target="_blank" rel="noopener" aria-label="查看共享单车骑行分析大图">
-              <img src="assets/bike-share-analysis.png" alt="共享单车骑行分析操作界面" width="1490" height="983">
+            <a class="full-preview" href="assets/acp-room.png" target="_blank" rel="noopener" aria-label="查看ACP Room大图">
+              <img src="assets/acp-room.png" alt="ACP Room操作界面" width="1380" height="860">
             </a>
           </template>
         </article>
@@ -174,6 +174,40 @@
           </template>
         </article>
 
+        <article class="project sales-forecasting" data-type="analysis" data-slug="sales-forecasting">
+          <div class="cover">
+            <img src="assets/sales-forecasting.svg" alt="" width="640" height="410">
+            <span>数据分析</span>
+          </div>
+          <div class="inside">
+            <h3>电商订单量预测</h3>
+            <p>年末订单突然增多，简单的增长趋势能跟上吗？用同一段时间的数据比较两种方法的误差。</p>
+            <div class="chips"><span>Python</span><span>SQL</span><span>回归分析</span></div>
+            <div class="actions">
+              <button type="button" class="more" aria-label="查看电商订单量预测详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="https://ovo-pwp.github.io/sales-forecasting/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/sales-forecasting" target="_blank" rel="noopener noreferrer" aria-label="查看电商订单量预测源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+            </div>
+          </div>
+          <template>
+            <div class="modal-copy">
+              <span class="overline">SALES FORECASTING</span>
+              <h2 id="dialog-title">电商订单量预测</h2>
+              <p>我用 2016 年 1 月至 2020 年 6 月的订单拟合线性趋势，把最后 6 个月留给回测。另一种做法更简单，直接用去年同月的订单数作为预测。</p>
+              <dl><div><dt>合成订单</dt><dd>10,000</dd></div><div><dt>数据跨度</dt><dd>60 个月</dd></div><div><dt>去年同月法 MAE</dt><dd>12.50 单</dd></div></dl>
+              <p>这组样本里，去年同月法的月均绝对误差是 12.50 单，线性回归为 22.98 单。11 月的差距尤其明显。样本预设了季节性，这个结果只适用于这次回测。</p>
+              <div class="modal-links">
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/sales-forecasting/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/sales-forecasting" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/sales-forecasting/blob/mian/docs/analysis.md" target="_blank" rel="noopener noreferrer">回测说明 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              </div>
+            </div>
+            <a class="full-preview" href="assets/sales-forecasting.png" target="_blank" rel="noopener" aria-label="查看电商订单量预测大图">
+              <img src="assets/sales-forecasting.png" alt="电商订单量预测操作界面" width="1490" height="983">
+            </a>
+          </template>
+        </article>
+
         <article class="project ecommerce-analytics" data-type="analysis" data-slug="ecommerce-analytics">
           <div class="cover">
             <img src="assets/ecommerce-analytics.svg" alt="" width="640" height="410">
@@ -204,6 +238,40 @@
             </div>
             <a class="full-preview" href="assets/ecommerce-analytics.png" target="_blank" rel="noopener" aria-label="查看电商客户价值分层大图">
               <img src="assets/ecommerce-analytics.png" alt="电商客户价值分层操作界面" width="1490" height="983">
+            </a>
+          </template>
+        </article>
+
+        <article class="project bike-share-analysis" data-type="visual" data-slug="bike-share-analysis">
+          <div class="cover">
+            <img src="assets/bike-share-analysis.svg" alt="" width="640" height="410">
+            <span>交互看板</span>
+          </div>
+          <div class="inside">
+            <h3>共享单车骑行分析</h3>
+            <p>把一天拆成 24 个小时，比较工作日与周末的骑行节奏，找出最忙的时段。</p>
+            <div class="chips"><span>Pandas</span><span>Matplotlib</span><span>SVG</span></div>
+            <div class="actions">
+              <button type="button" class="more" aria-label="查看共享单车骑行分析详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="https://ovo-pwp.github.io/bike-share-analysis/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/bike-share-analysis" target="_blank" rel="noopener noreferrer" aria-label="查看共享单车骑行分析源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+            </div>
+          </div>
+          <template>
+            <div class="modal-copy">
+              <span class="overline">URBAN MOBILITY</span>
+              <h2 id="dialog-title">共享单车骑行分析</h2>
+              <p>先按月份和出发小时聚合行程，再将工作日与周末分别换算为组内占比。这样，即使两组的总行程数不同，也能比较一天里的出行节奏。</p>
+              <dl><div><dt>模拟骑行</dt><dd>10,268</dd></div><div><dt>早晚六小时占比</dt><dd>47.3%</dd></div><div><dt>平均时长</dt><dd>14.47 分钟</dd></div></dl>
+              <p>早上 7 点到 10 点、下午 4 点到 7 点，两个时段合计 4,856 次骑行。看板可以切换用户类型，逐点查看数值。这里的 2017 年数据来自模拟，不能用来估算真实城市的骑行需求。</p>
+              <div class="modal-links">
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/bike-share-analysis/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/bike-share-analysis" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/bike-share-analysis/blob/main/docs/analysis.md" target="_blank" rel="noopener noreferrer">数据与复算 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              </div>
+            </div>
+            <a class="full-preview" href="assets/bike-share-analysis.png" target="_blank" rel="noopener" aria-label="查看共享单车骑行分析大图">
+              <img src="assets/bike-share-analysis.png" alt="共享单车骑行分析操作界面" width="1490" height="983">
             </a>
           </template>
         </article>
@@ -248,14 +316,14 @@
       <div class="tool-list">
         <div><h3><svg class="i" aria-hidden="true"><use href="#data"/></svg>整理数据</h3><p>用 SQL 和 Pandas 清洗订单，核对汇总数据和图表里的每一个数字。</p><b>SQL　Pandas　NumPy</b></div>
         <div><h3><svg class="i" aria-hidden="true"><use href="#chart"/></svg>分析与展示</h3><p>用时间留出法比较预测误差，把客群分布和校园指标做成可以点选的图表。</p><b>scikit-learn　Matplotlib　SVG</b></div>
-        <div><h3><svg class="i" aria-hidden="true"><use href="#code"/></svg>开发与验证</h3><p>从前端交互到后端接口，为心屿实现情绪记录、会话管理和权限控制。</p><b>Vue 3　Spring Boot　GitHub Actions</b></div>
+        <div><h3><svg class="i" aria-hidden="true"><use href="#code"/></svg>开发与验证</h3><p>用 Vue 构建业务工作台，用 Spring Boot 实现心屿服务，用 FastAPI 连接协作界面。</p><b>Vue 3　Spring Boot　GitHub Actions</b></div>
       </div>
     </section>
     <section class="wrap about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">关于我</h2>
       <div>
-        <p>我是小白，在 GitHub 上叫 <a href="https://github.com/ovo-pwp">@ovo-pwp</a>。我喜欢从具体的问题出发，比如，校园里哪个时段最拥挤？预测年末订单时，直线能跟得上旺季吗？</p>
-        <p>这里的分析项目用模拟或估算数据演示方法。每个项目都附有源码和计算说明，欢迎复算，也欢迎在对应仓库提问题。</p>
+        <p>我是小白，在 GitHub 上叫 <a href="https://github.com/ovo-pwp">@ovo-pwp</a>。我喜欢从具体的问题出发。哪些应收款需要优先跟进？编程代理什么时候该接话？预测年末订单时，直线能跟得上旺季吗？</p>
+        <p>应收看板使用虚构数据，ACP Room 用示例对话展示流程。四个分析项目使用模拟或估算样本。欢迎查看源码、复算数据，或在相应仓库提问题。</p>
         <a class="more-projects" href="https://github.com/ovo-pwp?tab=repositories" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>更多 GitHub 项目 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
       </div>
     </section>

@@ -53,7 +53,7 @@ function filter(button) {
     project.hidden = type !== 'all' && project.dataset.type !== type
     if (!project.hidden) total++
   }
-  grid.className = 'grid ' + (total === 1 ? 'show-one' : total === 2 ? 'show-two' : 'show-all')
+  grid.className = 'grid ' + (total === 1 ? 'show-one' : total === 2 ? 'show-two' : total === 3 ? 'show-three' : 'show-all')
   one('#count').textContent = String(total).padStart(2, '0')
   one('#result').textContent = button.textContent + '，共 ' + total + ' 个项目'
 }

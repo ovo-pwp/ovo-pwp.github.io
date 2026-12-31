@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c182b">
+<meta name="description" content="用两组虚构的开发任务，演示 ACP Room 如何分配发言、传递上下文和汇总建议。示例只在浏览器内运行。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>ACP Room · 多代理协作演示</title>
+<style>
+:root{--bg:#0c182b;--panel:#14253d;--edge:#2b4059;--mint:#77ecc4;--faint:#a6bdd4;--text:#eaf3ff;--ink:#182d47;--muted:#536882;--paper:#f6f8fb;--line:#dce6ed;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 74% -5%,#1b415155,transparent 46%);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;line-height:1.35;cursor:pointer;background:none;color:inherit;border:0;padding:0}
+button:disabled{cursor:default;opacity:.38}
+a:focus-visible,button:focus-visible{outline:3px solid #efac43;outline-offset:3px}
+.svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(1176px,92%);margin-inline:auto}
+.nav,.nav a,.title,.title>div,.bar,.tabs,.identity,.room-title,.profile,.who,.transport,.transport button,.walk,.outline,.status,.flow,.people,.scenario,.audit{display:flex;align-items:center}
+.nav{justify-content:space-between;min-height:64px;border-bottom:1px solid var(--edge);font-size:14px;color:var(--faint)}
+.nav a{gap:9px;min-height:44px}
+.nav a:hover{color:var(--mint)}
+.title{padding:31px 0 27px;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.title>div{gap:16px}
+.mark{height:56px;width:56px;flex:none}
+h1{font-size:clamp(29px,3vw,41px);letter-spacing:-.045em;line-height:1.18;font-weight:670}
+.title p{color:var(--faint);margin-top:6px;font-size:14px}
+.status{font-size:13px;gap:8px;color:#a6edd6;padding:7px 14px;background:#153736;border:1px solid #315854;border-radius:30px}
+.status .svg{width:16px;height:16px}
+.bar{justify-content:space-between;gap:16px 25px;margin-bottom:18px;flex-wrap:wrap}
+.scenario{gap:12px;color:var(--faint);font-size:13px}
+.tabs{gap:3px;padding:4px;border-radius:12px;background:#101f35;border:1px solid var(--edge)}
+.tabs button{padding:9px 16px;min-height:36px;border-radius:8px;font-size:14px;color:#c3d2e6;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--mint);background:#234344;font-weight:600}
+.tabs button[aria-pressed=false]:hover{background:#243b57;color:white}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 324px;overflow:hidden;border-radius:22px;background:var(--panel);box-shadow:0 22px 56px #030b1926}
+.chat{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;min-width:0}
+.room-title{gap:12px;justify-content:space-between;border-bottom:1px solid var(--line);background:white;padding:19px clamp(18px,2.3vw,32px)}
+.identity{gap:10px;font-weight:650;font-size:17px;line-height:1.35}
+.hash{font:600 22px var(--mono);color:#14715d}
+.people{font-size:13px;color:var(--muted);gap:10px}
+.avatars{display:flex;align-items:center;padding-left:9px}
+.avatars .avatar{width:30px;height:30px;margin-left:-8px;border:2px solid white;border-radius:50%}
+.log{min-height:390px;padding:22px clamp(18px,2.3vw,32px);flex:1}
+.entry{display:flex;gap:12px;align-items:flex-start}
+.entry+.entry{margin-top:17px}
+.avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:var(--swatch);color:var(--accent);font-weight:650;flex:none}
+.avatar svg{width:75%;height:75%;stroke-width:1.7}
+.person{--swatch:#254366;--accent:#f4f9ff}
+.front{--swatch:#d2f3e5;--accent:#125d4b}
+.qa{--swatch:#e7e3ff;--accent:#5949a4}
+.review{--swatch:#ffe9cf;--accent:#8d511b}
+.who{gap:9px;font-size:14px;font-weight:650}
+.who small{font-weight:400;color:var(--muted);font-size:12px}
+.bubble{padding:11px 15px;border-radius:3px 15px 15px 15px;margin-top:5px;line-height:1.75;background:white;border:1px solid var(--line);overflow-wrap:anywhere}
+.person .bubble{background:#e8effd;border-color:#d4e2f8}
+.review .bubble{background:#ebf7f2;border-color:#cce8dc}
+.mention{color:#1c5699;font-weight:650}
+.batch{margin:20px 0;display:flex;align-items:center;gap:10px;color:var(--muted);font:12px/1.5 var(--mono)}
+.batch:after{content:'';height:1px;flex:1;background:var(--line)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.preview{padding:16px;border:1px dashed #b7c9da;background:#ffffff80;border-radius:15px}
+.profile{gap:10px;font-weight:620;font-size:14px}
+.preview p{margin-top:10px;font-size:14px;color:var(--muted)}
+.checklist{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0 50px}
+.checklist span{color:#146953;background:#e2f4ed;border:1px solid #cce8dc;border-radius:8px;padding:4px 9px;font-size:12px}
+.guide{color:var(--muted);font-size:13px;line-height:1.65;margin-top:17px}
+aside{padding:24px 23px;min-width:0;border:1px solid var(--edge);border-left:0;border-radius:0 22px 22px 0}
+.outline{justify-content:space-between}
+.outline h2{font-size:17px}
+.count{font:13px var(--mono);color:var(--mint)}
+.steps{display:grid;gap:4px;margin:14px 0 20px;list-style:none}
+.steps button{width:100%;display:flex;align-items:center;text-align:left;gap:13px;color:#b8cae1;border:1px solid transparent;min-height:46px;padding:6px 11px;border-radius:11px}
+.steps button:hover{background:#1a304b}
+.steps button[aria-current=step]{background:#183c40;border-color:#32635b;color:#a9f5d9;font-weight:600}
+.num{display:grid;place-items:center;flex:none;width:25px;height:25px;font:12px var(--mono);border:1px solid #435a76;border-radius:50%;color:var(--faint)}
+.past .num{color:var(--mint);border-color:#3b736d}
+[aria-current=step] .num{background:var(--mint);color:#123b33;border-color:var(--mint)}
+.explain{padding-top:18px;border-top:1px solid var(--edge)}
+.explain h3{color:#eaf2ff;font-size:16px;font-weight:600}
+.explain p{color:#b9cde1;font-size:14px;line-height:1.8;margin-top:7px}
+.flow{margin:17px 0 13px;gap:6px;color:#9db9d3;font-size:12px;justify-content:center}
+.flow span{padding:5px 8px;border-radius:7px;background:#263952;white-space:nowrap;color:#e0eaff}
+.flow .hero{background:#204941;color:var(--mint)}
+.flow .svg{width:14px}
+.audit{gap:7px;font:12px/1.45 var(--mono);color:var(--faint)}
+.audit .svg{width:16px}
+.transport{justify-content:space-between;padding:16px clamp(18px,2.3vw,32px);gap:12px;background:white;border-top:1px solid var(--line)}
+.transport button{min-height:42px;justify-content:center;gap:7px;padding:0 15px;border-radius:11px;font-weight:550;font-size:14px}
+.transport .quiet{color:#3e5671;border:1px solid #d6e0ea}
+.transport .next{background:#10634f;color:white}
+.transport .next:hover{background:#094936}
+.transport .quiet:not(:disabled):hover{background:#f1f5fc}
+.transport .play{color:#265c68;padding-inline:0}
+.transport .svg{width:17px}
+.walk{gap:9px}
+footer{color:var(--faint);font-size:13px;margin-top:23px;padding:0 0 34px;line-height:1.85}
+footer b{color:#dae7f5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:951px){.log{max-height:465px;overflow:auto;scrollbar-width:thin;scrollbar-color:#bacade transparent}}
+@media(max-width:950px){
+  .room{grid-template-columns:minmax(0,1fr) 272px}
+  aside{padding:19px 15px}
+  .title{padding:22px 0}
+  .log{min-height:340px;max-height:444px;overflow:auto}
+  .flow{gap:4px}.flow span{padding:5px 6px}
+}
+@media(max-width:775px){
+  .wrap{width:min(94%,620px)}
+  .nav{min-height:54px;font-size:13px}
+  .title{gap:13px;padding:20px 0}
+  .mark{height:44px;width:44px}.title>div{gap:12px}
+  .title p{font-size:13px}
+  .bar{gap:9px;margin-bottom:14px}.scenario{justify-content:space-between;width:100%}
+  .tabs{flex:1;max-width:78%}.tabs button{flex:1;min-height:36px;padding-inline:5px;font-size:13px}
+  .room{display:flex;flex-direction:column;border-radius:17px}
+  .chat{display:contents}.room-title{order:1;background:white;color:var(--ink);padding:13px 15px}
+  .log{order:2;flex:none;min-height:0;max-height:350px;background:var(--paper);color:var(--ink);padding:16px;scrollbar-width:thin;scrollbar-color:#bdcddd transparent}
+  .transport{order:3;color:var(--ink);padding:10px 14px}
+  aside{order:4;border:1px solid var(--edge);border-top:none;border-radius:0 0 17px 17px;padding:16px}
+  .steps{grid-template-columns:repeat(4,1fr);margin:13px 0;gap:5px}
+  .steps button{flex-direction:column;align-items:center;text-align:center;padding:8px 0;gap:5px;font-size:12px}
+  .explain{padding-top:13px}.flow{justify-content:flex-start;gap:8px}
+  .who{font-size:13px}.entry{gap:8px}.avatar{width:31px;height:31px;border-radius:10px}
+  .bubble{font-size:14px;line-height:1.65;padding:9px 12px}
+  .preview{padding:12px}.profile{gap:7px}.preview p{font-size:13px;margin-top:7px}
+  .guide{margin-top:12px}.batch{margin:12px 0}.plan{gap:8px}
+  .transport button{min-height:40px;padding:0 11px}
+  .identity{font-size:15px;gap:6px}
+  .people{font-size:12px;gap:6px}
+}
+@media(max-width:430px){
+  .nav .svg{width:17px}.nav a{gap:5px}
+  .status{font-size:12px;padding:5px 10px}
+  .title p{max-width:24em;line-height:1.5}
+  .profile{font-size:13px}
+  .walk{gap:6px}
+  .transport .svg{width:15px}.transport button{font-size:13px;gap:5px}
+  .log{max-height:315px}.checklist{margin-left:39px}
+  .avatars .avatar{width:25px;height:25px}
+}
+@media(max-width:364px){.people>span{display:none}.preview .avatar{width:25px;height:25px}.profile{gap:5px}.transport button{padding-inline:7px}.tabs{max-width:77%}.log{padding:12px}}
+@media(prefers-reduced-motion:no-preference){.latest{animation:in .22s ease-out}@keyframes in{from{opacity:.4;transform:translateY(5px)}}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-6v6h6"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="front" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol id="qa" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 13h8"/></symbol>
+  <symbol id="review" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H5V3Zm3 11 2 2 5-5M14 3v5h5"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M6 6h15M6 12h15M6 18h15M2 6h.2M2 12h.2M2 18h.2"/></symbol>
+</svg>
+<nav class="nav wrap" aria-label="页面导航">
+  <a href="../#projects"><svg aria-hidden="true" class="svg"><use href="#left"/></svg>返回作品集</a>
+  <a href="https://github.com/ovo-pwp/acp-room" target="_blank" rel="noopener noreferrer">GitHub 源码<svg aria-hidden="true" class="svg"><use href="#out"/></svg></a>
+</nav>
+<main class="wrap">
+  <header class="title">
+    <div>
+      <svg class="mark" viewBox="0 0 60 60" aria-hidden="true">
+        <rect x="1" y="1" width="58" height="58" rx="17" fill="#183a43" stroke="#3b716a"/>
+        <g fill="none" stroke="#7cf3c9" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 14h16a9 9 0 0 1 9 9v10a9 9 0 0 1-9 9h-7l-10 6v-6a9 9 0 0 1-8-9V23a9 9 0 0 1 9-9Z"/>
+          <path d="m24 24-4 4 4 4m12-8 4 4-4 4M32 21l-4 14"/>
+        </g>
+      </svg>
+      <section><h1>ACP Room</h1><p>看看编程代理如何接力讨论一道开发题。</p></section>
+    </div>
+    <span class="status"><svg class="svg" aria-hidden="true"><use href="#shield"/></svg>流程模拟 · 无真实代理运行</span>
+  </header>
+  <div class="bar">
+    <div class="scenario">示例任务
+      <div class="tabs" id="scenarios" role="group" aria-label="切换示例任务">
+        <button type="button" aria-pressed="true">图表空状态</button><button type="button" aria-pressed="false">重复提交</button>
+      </div>
+    </div>
+    <div class="scenario">发言方式
+      <div class="tabs" id="modes" role="group" aria-label="切换发言方式">
+        <button type="button" aria-pressed="true">同轮并行</button><button type="button" aria-pressed="false">依次发言</button>
+      </div>
+    </div>
+  </div>
+  <div class="room">
+    <section class="chat" aria-labelledby="topic">
+      <div class="room-title">
+        <h2 id="topic" class="identity"></h2>
+        <div class="people"><div id="cast" class="avatars" aria-hidden="true"></div><span>3 个示例角色</span></div>
+      </div>
+      <div class="log" id="messages" tabindex="0" role="region" aria-label="示例对话，内容可滚动"></div>
+      <div class="transport">
+        <button class="play" id="auto" type="button"></button>
+        <div class="walk">
+          <button type="button" id="previous" class="quiet"><svg class="svg" aria-hidden="true"><use href="#left"/></svg>上一步</button>
+          <button type="button" id="next" class="next"></button>
+        </div>
+      </div>
+    </section>
+    <aside aria-labelledby="step-title">
+      <div class="outline"><h2 id="step-title">调度过程</h2><span class="count" id="counter"></span></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="explain">
+        <h3 id="heading"></h3>
+        <p id="reason"></p>
+        <div class="flow" id="flow" aria-hidden="true"></div>
+        <div class="audit"><svg class="svg" aria-hidden="true"><use href="#note"/></svg><span id="audit"></span></div>
+      </div>
+    </aside>
+  </div>
+  <div class="sr" id="announcement" role="status" aria-atomic="true"></div>
+  <noscript>此页的示例需要 JavaScript。打开后，可对比两位角色同时接收问题和依次接力的区别。</noscript>
+</main>
+<footer class="wrap"><b>本地流程演示</b>　所有对话和方案均为虚构。这里不连接模型、不收集输入，也不会访问你的文件。实际项目通过 Agent Client Protocol 接入本机代理，工具操作取决于本机授权。</footer>
+<script>
+'use strict'
+// Everything in the room is authored locally. Only the display state changes.
+const roles = {
+  person: ['发起人', '虚构任务'],
+  front: ['小栈', '前端开发'],
+  qa: ['青柠', '测试设计'],
+  review: ['阿序', '方案评审']
+}
+const examples = [
+  {
+    topic: '图表空状态',
+    task: '@小栈 @青柠 选了没有订单的月份，图表只剩一块空白。怎样让用户知道发生了什么？',
+    plan: ['设计图表的空白提示', '列出边界情况'],
+    front: '保留月份筛选器。查询成功但没有订单时，在图表区显示“本月暂无订单”，再提供“查看上个月”按钮。',
+    independent: '我会分别检查加载中、空数组和网络失败。还要用一条金额为 0 的订单来测试，零值也要画出来。',
+    reply: '小栈提到了“查看上个月”。我会检查最早可选月是否隐藏这个按钮，再验证金额为 0 的订单仍画在图中。',
+    question: '@阿序 请把两份建议合成一条验收标准，特别注意空数据和零值的区别。',
+    summary: '只有请求成功且订单列表为空时，才提示“本月暂无订单”。有零值就正常画图，请求失败则让用户重试。',
+    checks: ['保留筛选条件', '区分空列表与零值', '失败可重试']
+  },
+  {
+    topic: '重复提交',
+    task: '@小栈 @青柠 同事保存图表配色时连点了两次，产生两份相同方案。交互和测试各要注意什么？',
+    plan: ['设计保存时的按钮反馈', '检查连续操作和失败重试'],
+    front: '点击后立刻显示“正在保存”，暂时禁用按钮。请求失败时保留配色，让用户重新提交。',
+    independent: '我会模拟慢网络和连续回车，观察提交次数。还要检查保存失败后能否重试，输入有没有保留。',
+    reply: '小栈建议禁用按钮。我会再检查回车能否绕过按钮重复提交，以及请求失败后颜色能否恢复编辑。',
+    question: '@阿序 请把这两条建议整理成验收清单，兼顾鼠标和键盘。',
+    summary: '点击与回车共用提交状态。请求未结束时忽略重复提交，成功后只显示一份方案，失败则保留当前配色并恢复操作。',
+    checks: ['连续点击', '键盘提交', '失败后可重试']
+  }
+]
+const get = id => document.getElementById(id)
+const icon = id => '<svg class="svg" aria-hidden="true"><use href="#' + id + '"/></svg>'
+function avatar(role) {
+  return '<span class="avatar ' + role + '" aria-hidden="true">' + (role === 'person' ? '我' : icon(role)) + '</span>'
+}
+function entry(role, body, newest) {
+  const [name, job] = roles[role]
+  const words = body.replace(/@(小栈|青柠|阿序)/g, '<span class="mention">@$1</span>')
+  return '<article class="entry ' + role + (newest ? ' latest' : '') + '">' +
+    avatar(role) + '<div><div class="who">' + name + '<small>' + job + '</small></div>' +
+    '<p class="bubble">' + words + '</p></div></article>'
+}
+const divider = words => '<div class="batch">' + words + '</div>'
+function preview(plan) {
+  return '<div class="plan">' + ['front', 'qa'].map((role, i) =>
+    '<div class="preview"><div class="profile">' + avatar(role) + roles[role][0] +
+      '</div><p>' + plan[i] + '</p></div>').join('') + '</div>'
+}
+const labels = ['点名分工','两人回应','单独追问','汇总建议']
+const state = { example:0, mode:0, step:0 }
+const last = labels.length - 1
+let timer = null
+get('cast').innerHTML = ['front','qa','review'].map(avatar).join('')
+get('steps').innerHTML = labels.map((text,i) =>
+  '<li><button type="button"><span class="num">' + (i+1) + '</span>' + text + '</button></li>').join('')
+const jumps = Array.from(get('steps').querySelectorAll('button'))
+
+// Each step pairs the example messages with the relevant scheduling rule.
+function describe(serial, step) {
+  const rules = [
+    ['这一轮谁来回答？',
+     '发起人在一条消息里点名两人。只有小栈和青柠参与这一批讨论，阿序暂时旁听。',
+     serial ? ['小栈','青柠'] : ['小栈 + 青柠'], '2 人被点名'],
+    serial
+      ? ['后发言的人能看到什么？','青柠等小栈说完，再结合小栈的建议补充测试方案。切换到同轮并行，看看青柠的回答有什么变化。',['小栈','青柠'],'依次发言 · 上下文更新']
+      : ['两人能看到彼此的回答吗？','同一批的两人各自读到相同的问题，独立作答。两条回复在此按角色顺序排列，下一轮才能看到这一批的结果。',['小栈 + 青柠'],'同轮并行 · 独立回应'],
+    ['为什么只轮到阿序？','发起人这次只点名阿序。前一批回复已经到齐，可以一起交给阿序，其他角色无需再回答。',['两份建议','阿序'],'1 人被点名'],
+    ['接力如何延续？','每位代理拥有独立会话。复用会话时，房间补充它上次发言后新增的内容，帮助它接着讨论。此处只展示预写的评审建议。',['阿序','验收建议'],'示例结束 · 未执行操作']
+  ]
+  return rules[step]
+}
+function render() {
+  const {example,mode,step} = state
+  const item = examples[example]
+  const serial = mode === 1
+  const [heading,reason,nodes,audit] = describe(serial, step)
+  get('topic').innerHTML = '<span class="hash" aria-hidden="true">#</span>' + item.topic
+  let html = entry('person',item.task,step === 0)
+  if (step === 0) {
+    html += divider(serial ? '依次发言 · 小栈先回答' : '同轮并行 · 两人独立思考') +
+      preview(item.plan) + '<p class="guide">点「下一步」查看两份建议。也可以切换发言方式，对比两种讨论顺序。</p>'
+  } else {
+    html += divider(serial ? '依次发言 · 青柠可参考小栈的回答' : '同轮并行 · 共用这一轮的提问') +
+      entry('front',item.front,step === 1) + entry('qa',serial ? item.reply : item.independent,step === 1)
+  }
+  if (step >= 2) html += divider('下一轮 · 请求评审') + entry('person',item.question,step === 2)
+  if (step === last) {
+    html += entry('review',item.summary,true) +
+      '<div class="checklist" aria-label="验收清单">' + item.checks.map(text=>'<span>'+text+'</span>').join('') + '</div>'
+  }
+  const feed = get('messages')
+  feed.innerHTML = html
+  feed.scrollTop = step === 0 ? 0 : feed.scrollHeight
+  get('heading').textContent = heading
+  get('reason').textContent = reason
+  const flow = (step < 2 ? ['提问'] : []).concat(nodes)
+  get('flow').innerHTML = flow.map((node,i) => '<span' + (i === flow.length-1 ? ' class="hero"' : '') + '>' + node + '</span>').join(icon('right'))
+  get('audit').textContent = audit
+  get('counter').textContent = '0' + (step+1) + ' / 04'
+  jumps.forEach((button,i) => {
+    button.classList.toggle('past',i<step)
+    if (i===step) button.setAttribute('aria-current','step')
+    else button.removeAttribute('aria-current')
+  })
+  get('previous').disabled = step === 0
+  get('next').innerHTML = step === last ? icon('again')+'回到开头' : '下一步'+icon('right')
+  get('auto').innerHTML = timer !== null ? icon('pause')+'暂停' : icon('play')+(step === last ? '自动重播' : '自动演示')
+  get('announcement').textContent = item.topic+'，'+(serial?'依次发言':'同轮并行')+'，第 '+(step+1)+' 步，'+heading+' '+reason
+}
+function pause() {
+  if (timer !== null) clearInterval(timer)
+  timer = null
+}
+function jump(step) {
+  pause()
+  state.step = Math.min(last, Math.max(0,step))
+  render()
+}
+function bindGroup(id, key) {
+  const buttons = Array.from(get(id).querySelectorAll('button'))
+  buttons.forEach((button,i) => button.addEventListener('click', () => {
+    if (state[key] === i) return
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+    state[key]=i
+    jump(key === 'example' ? 0 : Math.min(1,state.step))
+  }))
+}
+bindGroup('scenarios','example')
+bindGroup('modes','mode')
+jumps.forEach((button,i)=>button.addEventListener('click',()=>jump(i)))
+get('previous').addEventListener('click',()=>jump(state.step-1))
+get('next').addEventListener('click',()=>jump(state.step===last ? 0 : state.step+1))
+get('auto').addEventListener('click',()=>{
+  if (timer !== null) {
+    pause()
+  } else {
+    if (state.step === last) state.step=0
+    timer=setInterval(()=>{
+      state.step++
+      if (state.step===last) pause()
+      render()
+    },5500)
+  }
+  render()
+})
+document.addEventListener('visibilitychange',()=>{
+  if (document.hidden && timer!==null) { pause(); render() }
+})
+render()
+</script>
+</body>
+</html>

@@ -8,11 +8,15 @@
 
 页面支持按类型筛选、切换深浅色、键盘操作和项目详情直达链接。详情页包含分析思路、技术选型、项目截图和源码入口。
 
-- [电商订单量预测](https://ovo-pwp.github.io/#project-sales-forecasting) · [项目仓库](https://github.com/ovo-pwp/sales-forecasting)
-- [共享单车骑行分析](https://ovo-pwp.github.io/#project-bike-share-analysis) · [项目仓库](https://github.com/ovo-pwp/bike-share-analysis)
+- [应收回款看板](https://ovo-pwp.github.io/#project-cloud-dashboard) · [项目仓库](https://github.com/ovo-pwp/cloud-dashboard)
+- [ACP Room](https://ovo-pwp.github.io/#project-acp-room) · [项目仓库](https://github.com/ovo-pwp/acp-room)
 - [心屿 · MindHarbor](https://ovo-pwp.github.io/#project-mindharbor) · [项目仓库](https://github.com/ovo-pwp/mindharbor)
+- [电商订单量预测](https://ovo-pwp.github.io/#project-sales-forecasting) · [项目仓库](https://github.com/ovo-pwp/sales-forecasting)
 - [电商客户价值分层](https://ovo-pwp.github.io/#project-ecommerce-analytics) · [项目仓库](https://github.com/ovo-pwp/ecommerce-analytics)
+- [共享单车骑行分析](https://ovo-pwp.github.io/#project-bike-share-analysis) · [项目仓库](https://github.com/ovo-pwp/bike-share-analysis)
 - [双校区校园看板](https://ovo-pwp.github.io/#project-campus-dashboard) · [项目仓库](https://github.com/ovo-pwp/campus-dashboard)
+
+[应收看板演示](demos/receivables.html)仅使用虚构客户和单据，不连接 WPS 或业务数据库。[ACP Room 演示](demos/acp-room.html)使用预设脚本，不接入真实代理或本机工具。两个页面都是独立的静态示例。
 
 ## 本地预览
 

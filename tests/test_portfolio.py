@@ -49,7 +49,10 @@ class PortfolioTests(unittest.TestCase):
 
     def test_filter_categories_and_ids(self):
         cards = self.page.cards
-        self.assertEqual(len(cards), 5)
+        self.assertEqual(set(cards), {
+            "cloud-dashboard", "acp-room", "mindharbor", "ecommerce-analytics",
+            "campus-dashboard", "sales-forecasting", "bike-share-analysis",
+        })
         self.assertEqual(self.page.filters, {"all"} | {x["category"] for x in cards.values()})
         for href in self.page.links:
             if href.startswith("#"):
@@ -59,7 +62,11 @@ class PortfolioTests(unittest.TestCase):
         for slug, card in self.page.cards.items():
             with self.subTest(project=slug):
                 repo = f"https://github.com/ovo-pwp/{slug}"
-                live = "https://yuan2026.cc.cd/" if slug == "mindharbor" else f"https://ovo-pwp.github.io/{slug}/"
+                live = {
+                    "cloud-dashboard": "demos/receivables.html",
+                    "acp-room": "demos/acp-room.html",
+                    "mindharbor": "https://yuan2026.cc.cd/",
+                }.get(slug, f"https://ovo-pwp.github.io/{slug}/")
                 self.assertIn(repo, card["links"])
                 self.assertIn(live, card["links"])
                 self.assertIn(f"assets/{slug}.png", card["images"])
@@ -74,3 +81,15 @@ class PortfolioTests(unittest.TestCase):
                 path = (ROOT / url.path).resolve()
                 self.assertTrue(path.is_relative_to(ROOT))
                 self.assertTrue(path.is_file() and path.stat().st_size > 0, link)
+
+
+    def test_demos_are_standalone(self):
+        for filename, repo in [("receivables", "cloud-dashboard"), ("acp-room", "acp-room")]:
+            demo = Portfolio()
+            html = (ROOT / "demos" / (filename + ".html")).read_text(encoding="utf-8")
+            demo.feed(html)
+            self.assertIn("../#projects", demo.links)
+            self.assertIn("https://github.com/ovo-pwp/" + repo, demo.links)
+            self.assertTrue(all(url.startswith("data:") for url in demo.assets))
+            for operation in ["fetch(", "WebSocket(", "XMLHttpRequest", "localStorage.", "sessionStorage."]:
+                self.assertNotIn(operation, html)

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="description" content="使用虚构单据体验应收账款看板，切换部门、比较账龄、展开客户单据与跟进时间线。">
+<title>应收账款看板 · 交互示例</title>
+<style>
+:root{
+  color-scheme: light;
+  --ink:#14354a; --dim:#546f7e; --line:#e0eaed; --sea:#08776e; --glow:#e4f5ef;
+  --paper:#fff; --warn:#aa4d18; --radius:20px; --gap:18px;
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(156deg,#e8f5f3 0,transparent 380px),#f3f7f9;color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button{appearance:none;padding:0;border:none;background:none;color:inherit;cursor:pointer;font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #1387bf;outline-offset:3px}
+svg{display:block;flex:none}
+.small-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{margin:auto;width:min(1200px,92%)}
+header{background:#ffffffd9;border-bottom:1px solid #dce9ec}
+.line,.links,.demo,.source,.topbar,.segments,.title-row,.section-head,.subhead,.back,.tag,.idline,.money-head,.modal-heading,.file-tag{display:flex;align-items:center;gap:10px}
+.topbar,.line,.section-head,.subhead,.money-head,.modal-heading{justify-content:space-between}
+.topbar{min-height:66px;font-weight:550}
+.links{gap:22px}
+.back,.source{gap:6px}
+.demo{color:#126d67;border-radius:25px;padding:5px 12px;font-size:13px;background:var(--glow);gap:7px}
+.demo:before{content:'';background:var(--sea);width:7px;height:7px;border-radius:50%}
+main{padding:28px 0 20px}
+.mark{color:#fff;background:linear-gradient(135deg,#13a99a,#05736e);box-shadow:0 5px 10px #0b826820;width:46px;height:46px;display:grid;place-items:center;border-radius:14px}
+.mark svg{width:27px;height:27px}
+.title-row{gap:15px}
+h1{font-size:clamp(23px,2.15vw,30px);font-weight:690;line-height:1.36;letter-spacing:.01em}
+h2{font-size:18px;font-weight:660;line-height:1.5}
+h3{font-size:16px;font-weight:650}
+.subtitle,.hint,footer,.day,.muted,.file-tag{color:var(--dim);font-size:13px}
+.subtitle{margin-top:4px}
+.segments{border-radius:13px;background:#e4edf0;padding:4px;gap:3px;flex:none}
+.segments button{border-radius:10px;min-height:35px;padding:5px 17px;color:#466478;font-size:13px;font-weight:550}
+.segments button[aria-pressed=true]{background:#fff;color:#066b64;box-shadow:0 1px 5px #193f5617}
+.segments button:hover:not([aria-pressed=true]){color:var(--ink);background:#ffffff69}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:24px 0 var(--gap)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 8px #19354103,0 10px 24px #153c4e04;min-width:0}
+.tile{position:relative;overflow:hidden;padding:20px 22px 18px}
+.tile h2{font-size:14px;font-weight:550;color:var(--dim)}
+.tile strong{display:block;font-size:clamp(25px,2.3vw,34px);font-weight:680;letter-spacing:-.025em;line-height:1.28;margin:7px 0 9px}
+.tile strong i{font-size:.62em;font-weight:540;font-style:normal;margin-right:3px}
+.tile p{font-size:13px;line-height:1.5;color:var(--dim)}
+.tile .glyph{border-radius:11px;display:grid;place-items:center;width:32px;height:32px;background:#e4f6f1;color:#087c6e}
+.tile .glyph svg{width:19px;height:19px}
+.tile:first-child{background:linear-gradient(122deg,#104257,#087869);border-color:#ffffff10;color:#fff;isolation:isolate}
+.tile:first-child :is(h2,p){color:#d6f3ed}
+.tile:first-child .glyph{color:#fff;background:#ffffff1d}
+.tile:first-child:after{position:absolute;right:-68px;bottom:-60px;width:185px;height:185px;content:'';background:repeating-radial-gradient(ellipse,#aedcd300 0 9px,#aae6dc2e 10px 11px);transform:scaleX(.77) rotate(-15deg);z-index:-1;border-radius:100%}
+.tile:nth-child(2) .glyph{background:#eaf1ff;color:#396cc3}
+.tile:nth-child(3) .glyph{background:#fff1e3;color:#ae571c}
+.tile:nth-child(3) strong{color:var(--warn)}
+.panels{display:grid;grid-template-columns:minmax(324px,.9fr) minmax(0,1.6fr);gap:var(--gap);align-items:start}
+.age,.customers{padding:23px 24px}
+.section-head{min-height:38px;gap:6px}
+.clear{padding:6px 1px;color:var(--sea);font-weight:600;font-size:13px}
+.clear:hover{text-decoration:underline}
+.donut{position:relative;width:184px;aspect-ratio:1;margin:27px auto 28px;border-radius:50%;background:#e8eff2}
+.donut-inner{position:absolute;inset:21px;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:50%;background:var(--paper)}
+.donut-inner strong{font-size:28px;line-height:1.4;letter-spacing:-.02em;font-weight:690}
+.donut-inner small{font-size:12px;color:var(--dim)}
+.legend{display:grid;gap:5px}
+.legend button{display:grid;grid-template-columns:11px 1fr auto 48px;align-items:center;gap:9px;width:100%;padding:10px 9px;border-radius:11px;text-align:left}
+.legend button:hover,.legend button[aria-pressed=true]{background:#ebf6f4}
+.legend button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a1d7cc}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--shade)}
+.legend b,.amount{font-weight:630}
+.legend small{font-size:12px;text-align:right;color:var(--dim)}
+.age .hint{line-height:1.68;padding-top:12px;border-top:1px solid var(--line);margin-top:14px}
+.customers .segments{background:#f1f5f7;border-radius:11px}
+.customers .segments button{padding:4px 12px;min-height:30px;border-radius:8px}
+.customers .segments button[aria-pressed=true]{color:#076d61;background:#ddf2ec;box-shadow:none}
+.subhead{font-size:13px;color:var(--dim);min-height:28px;margin:10px 0 12px;flex-wrap:wrap;gap:4px}
+.subhead strong{color:var(--ink);font-weight:600}
+.row{width:100%;display:grid;grid-template-columns:1.45fr 1fr .98fr .85fr 18px;gap:12px;align-items:center;text-align:right}
+.heading{font-size:12px;min-height:39px;color:var(--dim);border-radius:9px;background:#f2f6f8;padding:0 12px}
+.row>:first-child{text-align:left}
+.row.rec{padding:12px;min-height:62px;border-bottom:1px solid #eef2f4}
+.rec:last-child{border:0}
+.rec:hover{background:#eef9f7;border-radius:9px}
+.rec:hover .small-icon{color:var(--sea);transform:translateX(2px)}
+.rec .small-icon{color:#88a1ae}
+.idline{text-align:left;gap:10px}
+.letter{border-radius:11px;background:#e3f4f2;color:#0a7066;font-weight:650;flex:none;display:grid;place-items:center;width:34px;height:34px}
+.letter.team1{background:#e8efff;color:#3967b3}
+.letter.team2{background:#eeecfb;color:#71579e}
+.client{font-weight:600}
+.department{display:block;color:var(--dim);font-size:12px;line-height:1.4}
+.tag{display:inline-flex;font-size:12px;justify-self:end;color:var(--sea);background:var(--glow);padding:4px 9px;border-radius:8px;white-space:nowrap}
+.tag.pending{color:#89531f;background:#fff2e4}
+.overdue{font-weight:600;color:var(--warn)}
+.empty{padding:42px 10px;text-align:center;line-height:1.9;color:var(--dim)}
+footer{padding:0 0 30px}
+footer p{margin-bottom:4px}
+dialog{padding:0;max-width:94%;max-height:88vh;max-height:88svh;width:652px;background:var(--paper);border:0;border-radius:23px;color:var(--ink);box-shadow:0 24px 70px #102e3e29;overscroll-behavior:contain}
+dialog::backdrop{background:#112f44a1}
+body:has(dialog[open]){overflow:hidden}
+.modal-heading{position:sticky;top:0;z-index:1;background:var(--paper);padding:20px 25px;border-bottom:1px solid var(--line)}
+.modal-heading h2{font-size:19px}
+.modal-heading button{display:grid;place-items:center;background:#eef4f5;border-radius:50%;width:36px;height:36px}
+.modal-heading button:hover{background:var(--soft)}
+#detail{padding:20px 25px 24px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#eff8f6;border-radius:14px;padding:15px 17px}
+.summary dt{color:var(--dim);font-size:12px}
+.summary dd{font-size:18px;font-weight:660;line-height:1.5}
+#detail h3{margin:18px 0 8px}
+.invoice{padding:13px 16px;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.file-tag{font-size:13px;gap:5px;color:var(--ink);font-weight:600}
+.invoice .day{margin:6px 0 7px}
+.timeline{padding:0;margin:0;list-style:none}
+.timeline li{position:relative;display:grid;gap:10px;grid-template-columns:96px 1fr;padding:8px 0 8px 19px}
+.timeline li:before{position:absolute;content:'';background:#118777;left:1px;top:15px;width:8px;height:8px;border-radius:50%}
+.timeline time{color:var(--dim);font-size:13px}
+@media(max-width:1030px){
+  :root{--gap:13px}
+  .tile,.age,.customers{padding:16px}
+  .row{gap:8px}
+  .heading,.row.rec{padding-inline:7px}
+  .idline{gap:7px}
+  .letter{width:30px;height:30px}
+  .panels{grid-template-columns:minmax(293px,1fr) minmax(0,1.65fr)}
+}
+@media(max-width:890px){
+  .panels{grid-template-columns:1fr}
+  .line{flex-wrap:wrap;gap:17px}
+  .age-chart{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:16px}
+  .donut{margin:14px auto}
+  .tile .glyph{display:none}
+  .cards{gap:10px}
+  .tile strong{font-size:23px}
+}
+@media(max-width:720px){
+  .wrap{width:93%}
+  .topbar{min-height:59px}
+  .links{gap:12px}
+  .demo{font-size:12px;padding:4px 8px;gap:5px}
+  .source,.back{gap:3px;font-size:13px}
+  .subtitle{font-size:12px}
+  main{padding-top:18px}
+  .segments{width:100%;gap:2px}
+  .segments button{flex:1;padding:5px 1px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+  .tile p{font-size:12px}
+  .tile strong{font-size:clamp(21px,5vw,27px);margin:6px 0}
+  .tile{padding:14px}
+  .tile h2{font-size:13px}
+  .age-chart{grid-template-columns:1fr 2fr;gap:10px}
+  .donut{width:min(26vw,146px)}
+  .donut-inner{inset:13%}
+  .donut-inner strong{font-size:clamp(15px,4.2vw,21px)}
+  .donut-inner small{font-size:11px}
+  .legend{gap:2px}
+  .legend button{font-size:12px;grid-template-columns:8px 1fr auto 39px;gap:5px;padding:10px 3px}
+  .legend small{font-size:11px}
+  .dot{width:8px;height:8px}
+  .customers .segments{width:auto}
+  .customers .segments button{flex:none;padding:5px 10px}
+  .section-head{flex-wrap:wrap}
+  .subhead{font-size:12px}
+  .row{grid-template-columns:1.25fr 1fr 1fr 13px}
+  .row>:nth-child(4){display:none}
+  .row.rec,.heading{padding-inline:2px}
+  .client{font-size:13px}
+  .department{font-size:11px}
+  .idline .letter{display:none}
+  .mobile-note{display:inline}
+  .row .amount{font-size:13px}
+  h2{font-size:17px}
+  .modal-heading,#detail{padding:16px}
+  .summary{padding:13px 11px}
+  .summary dd{font-size:15px}
+  .invoice{padding:11px}
+  .invoice .day,.invoice .amount,.timeline{font-size:13px}
+  .timeline li{display:block}
+  .timeline time{display:block}
+}
+@media(min-width:721px){.mobile-note{display:none}}
+@media(max-width:420px){
+  .links{gap:8px}
+  .source svg{display:none}
+  .age,.customers{padding:13px}
+  .tile{padding:12px}
+  .tile p{font-size:11px}
+  .age-chart{gap:5px}
+  .customers .segments button{font-size:12px;padding:4px 8px}
+  .invoice .money-head{flex-wrap:wrap;gap:0 6px}
+}
+@media(max-width:360px){
+  .back,.source{font-size:12px}
+  .demo {font-size:11px;padding:4px 6px}
+  .demo:before{display:none}
+  .legend button{gap:4px;font-size:11px;grid-template-columns:6px 1fr auto 36px}
+  .row{gap:5px}
+  .row .department{font-size:10px}
+  .row .day,.row .overdue{font-size:12px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+    <symbol id="logo" viewBox="0 0 24 24"><path d="M3 4v16h18M7 15v-4m5 4V8m5 7V4"/></symbol>
+    <symbol id="money" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m9 9 3 3 3-3m-6 4h6m-6 3h6m-3-4v6"/></symbol>
+    <symbol id="receive" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 3h6m-7 9 3 3 5-6"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap topbar">
+    <a class="back" href="../#projects"><svg class="small-icon" aria-hidden="true"><use href="#back"/></svg>返回作品集</a>
+    <div class="links">
+      <span class="demo">交互示例 · 虚构数据</span>
+      <a class="source" href="https://github.com/ovo-pwp/cloud-dashboard" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="small-icon"><use href="#code"/></svg>项目源码 ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="line">
+    <div class="title-row">
+      <div class="mark"><svg class="small-icon" aria-hidden="true"><use href="#logo"/></svg></div>
+      <div><h1>应收账款看板</h1><p class="subtitle">截至 2026 年 6 月 30 日　·　人民币元</p></div>
+    </div>
+    <div class="segments" id="teams" role="group" aria-label="选择部门"></div>
+  </div>
+  <div class="cards" id="cards" role="region" aria-label="部门汇总"></div>
+  <div class="panels">
+    <section class="card age">
+      <div class="section-head"><h2>账龄分布</h2><button type="button" class="clear" id="allAges" hidden>清除账龄筛选</button></div>
+      <div class="age-chart">
+        <div id="ring" class="donut" aria-hidden="true"><div class="donut-inner" id="center"></div></div>
+        <div id="ages" class="legend" role="group" aria-label="按单据账龄筛选"></div>
+      </div>
+      <p class="hint">点选账龄段，查看对应的客户和余额。账龄从开票日算起，逾期从到期日的次日算起。</p>
+    </section>
+    <section class="card customers">
+      <div class="section-head">
+        <h2>客户明细</h2>
+        <div class="segments" id="modes" role="group" aria-label="筛选客户"></div>
+      </div>
+      <div class="subhead"><span id="count" role="status"></span><span>选中客户查看单据和跟进</span></div>
+      <div class="row heading" aria-hidden="true"><span>客户 / 部门</span><span>应收余额 ↓</span><span>最长逾期</span><span>跟进状态</span><span></span></div>
+      <div id="rows"></div>
+    </section>
+  </div>
+  <noscript>请启用 JavaScript 体验部门筛选和单据查询。</noscript>
+</main>
+<footer class="wrap">
+  <p>汇总卡片及账龄分布按所选部门计算。明细只汇总符合筛选条件的单据，点开客户可核对全部未结清单据。</p>
+  <p>本页仅用于演示。所有名称、单据与记录均为虚构，未连接业务系统，不保存操作。</p>
+</footer>
+<dialog id="panel" aria-labelledby="clientName">
+  <div class="modal-heading">
+    <div><h2 id="clientName"></h2><p class="subtitle" id="clientDept"></p></div>
+    <button type="button" aria-label="关闭详情" id="closeDetail" autofocus><svg class="small-icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div id="detail"></div>
+</dialog>
+<script>
+'use strict'
+// 虚构演示样本。每行包含编号、部门、单据、跟进。
+// 每笔单据为 [开票后天数, 约定账期, 开票额, 已收额]，跟进为 [距结算日天数, 摘要]。
+const records = [
+  ['A',0,[[106,60,96000,36000],[25,45,68000,12000]],[[2,'对账单已确认，等待首笔余款的付款安排。'],[9,'已发出两笔单据的核对清单。']]],
+  ['B',0,[[55,45,84000,26000]],[]],
+  ['C',0,[[12,30,54000,14000],[88,90,65000,48000]],[[4,'已核实收款记录，提醒留意本周到期的单据。']]],
+  ['D',1,[[128,90,124000,30000],[72,60,73000,35000]],[[1,'已收到分批回款计划，下一步核对到账。'],[7,'已复核两笔逾期单据的账期。']]],
+  ['E',1,[[29,30,49000,10000],[40,60,51000,27000]],[[3,'已提示近期到期的款项，等待反馈。']]],
+  ['F',1,[[67,90,96000,42000]],[]],
+  ['G',2,[[94,45,105000,25000],[22,30,75000,30000]],[]],
+  ['H',2,[[60,60,78000,27000]],[[1,'已确认到期日，今天核对到账情况。']]],
+  ['I',2,[[79,45,67000,42000],[17,45,40000,6000]],[[3,'已补齐结算资料，约定下次核对日期。']]]
+]
+const deptNames=['业务一部','业务二部','业务三部']
+const categories=['全部','已逾期','待跟进']
+const bands=['0–30 天','31–60 天','61–90 天','91 天起']
+const colors=['#07947e','#5292d2','#e7ac53','#da704f']
+const refDate=Date.UTC(2026,5,30)
+const day=n=>new Date(refDate-n*86400000).toISOString().slice(0,10)
+const format=n=>n.toLocaleString('zh-CN')
+const money=n=>'¥'+format(n)
+const share=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—'
+const sum=(items,key)=>items.reduce((n,i)=>n+i[key],0)
+const $=id=>document.getElementById(id)
+const icon=id=>'<svg class="small-icon" aria-hidden="true"><use href="#'+id+'"/></svg>'
+const clients=records.map(([id,team,items,log])=>({
+  id,team,log,invoices:items.map(([age,terms,value,paid],i)=>({
+    no:'DEMO-'+id+'0'+(i+1),date:day(age),due:day(age-terms),value,paid,
+    balance:value-paid,age,late:Math.max(0,age-terms),band:age<=30?0:age<=60?1:age<=90?2:3
+  }))
+}))
+let team=-1,band=-1,mode=0
+
+function summarize(group) {
+  const bills=group.flatMap(c=>c.invoices)
+  const due=bills.filter(d=>d.late>0)
+  const balance=sum(bills,'balance')
+  const late=sum(due,'balance')
+  const aging=bands.map((_,i)=>sum(bills.filter(d=>d.band===i),'balance'))
+  return {balance,paid:sum(bills,'paid'),value:sum(bills,'value'),late,aging,bills:bills.length,
+    followed:group.filter(c=>c.log.length).length}
+}
+function filterRows(group,level,status) {
+  return group.map(client=>{
+    const included=client.invoices.filter(d=>(level===-1||d.band===level) &&
+      (status===0||(status===1&&d.late>0)||(status===2&&!client.log.length)))
+    return {...client,balance:sum(included,'balance'),late:Math.max(0,...included.map(d=>d.late))}
+  }).filter(c=>c.balance>0).sort((a,b)=>b.balance-a.balance)
+}
+
+function controls(container,labels,offset,change) {
+  const buttons=labels.map((label,i)=>{
+    const b=document.createElement('button')
+    b.type='button'
+    b.textContent=label
+    b.addEventListener('click',()=>{change(i+offset);render()})
+    container.appendChild(b)
+    return b
+  })
+  return active=>buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+offset===active)))
+}
+const setTeam=controls($('teams'),['全部部门',...deptNames],-1,i=>{team=i; mode=0; band=-1})
+const setMode=controls($('modes'),categories,0,i=>{mode=i})
+const setBand=controls($('ages'),bands,0,i=>{band=band===i?-1:i})
+$('allAges').addEventListener('click',()=>{band=-1;render();$('ages').firstElementChild.focus()})
+
+function tile(title,amount,caption,image) {
+  const value=typeof amount==='string'?amount:'<i>¥</i>'+format(amount)
+  return '<section class="card tile"><div class="money-head"><h2>'+title+
+    '</h2><span class="glyph">'+icon(image)+'</span></div><strong>'+value+'</strong><p>'+caption+'</p></section>'
+}
+function render() {
+  setTeam(team)
+  setMode(mode)
+  setBand(band)
+  const group=clients.filter(c=>team<0||team===c.team)
+  const stats=summarize(group)
+  $('cards').innerHTML=[
+    tile('应收余额',stats.balance,group.length+' 位客户 · '+stats.bills+' 笔未结单据','money'),
+    tile('累计已收',stats.paid,'开票合计 '+money(stats.value),'receive'),
+    tile('逾期余额',stats.late,'占应收余额 '+share(stats.late,stats.balance),'clock'),
+    tile('跟进覆盖率',share(stats.followed,group.length),'已跟进 '+stats.followed+' / '+group.length+' 位客户','check')
+  ].join('')
+  const focus=band<0?stats.aging.indexOf(Math.max(...stats.aging)):band
+  let offset=0
+  const slices=stats.aging.map((amount,i)=>{
+    const start=offset
+    offset+=amount/stats.balance*100
+    const shade=band===-1||i===band?colors[i]:colors[i]+'42'
+    const button=$('ages').children[i]
+    button.innerHTML='<span class="dot" style="--shade:'+colors[i]+'"></span><span>'+bands[i]+
+      '</span><b>'+money(amount)+'</b><small>'+share(amount,stats.balance)+'</small>'
+    return shade+' '+start+'% '+offset+'%'
+  })
+  $('ring').style.background='conic-gradient('+slices.join(',')+')'
+  $('center').innerHTML='<small>'+bands[focus]+'</small><strong>'+share(stats.aging[focus],stats.balance)+'</strong>'
+  $('allAges').hidden=band<0
+  const filtered=filterRows(group,band,mode)
+  $('count').innerHTML=(band<0?'':bands[band]+' · ')+filtered.length+' 位客户　<strong>'+money(sum(filtered,'balance'))+'</strong>'
+  $('rows').innerHTML=filtered.length ? filtered.map(row=>{
+    const followed=row.log.length>0
+    const tag=followed?'已跟进':'待跟进'
+    return '<button type="button" class="row rec" data-id="'+row.id+'" aria-haspopup="dialog">'+
+      '<span class="idline"><span class="letter team'+row.team+'" aria-hidden="true">'+row.id+
+      '</span><span><span class="client">示例客户 '+row.id+'</span><span class="department">'+deptNames[row.team]+
+      '<span class="mobile-note"> · '+tag+'</span></span></span></span>'+
+      '<span class="amount">'+money(row.balance)+'</span>'+
+      (row.late?'<span class="overdue">'+row.late+' 天</span>':'<span class="day">未逾期</span>')+
+      '<span class="tag '+(followed?'':'pending')+'">'+tag+'</span>'+icon('next')+'</button>'
+  }).join('') : '<div class="empty">当前筛选下没有匹配的单据。<br><button class="clear" type="button" id="reset">查看本部门全部客户</button></div>'
+}
+function showClient(client) {
+  const s=summarize([client])
+  $('clientName').textContent='示例客户 '+client.id
+  $('clientDept').textContent=deptNames[client.team]+' · 交互示例 · 虚构数据'
+  const summary=[['开票合计',s.value],['累计已收',s.paid],['应收余额',s.balance]]
+  $('detail').innerHTML='<dl class="summary">'+summary.map(([label,v])=>
+    '<div><dt>'+label+'</dt><dd>'+money(v)+'</dd></div>').join('')+'</dl><h3>全部未结单据</h3>'+
+    client.invoices.map(d=>'<article class="invoice"><div class="money-head"><span class="file-tag">'+d.no+
+      '</span><span class="'+(d.late?'overdue':'muted')+'">'+(d.late?'逾期 '+d.late+' 天':d.due===day(0)?'今日到期':'未到期')+
+      '</span></div><p class="day">开票 '+d.date+'　到期 '+d.due+'　账龄 '+d.age+' 天</p>'+
+      '<div class="money-head"><span class="muted">开票 '+money(d.value)+' · 已收 '+money(d.paid)+'</span>'+
+      '<strong class="amount">余额 '+money(d.balance)+'</strong></div></article>').join('')+
+      '<h3>跟进记录</h3>'+(client.log.length?'<ol class="timeline">'+client.log.map(([days,note])=>
+      '<li><time>'+day(days)+'</time><span>'+note+'</span></li>').join('')+'</ol>':
+      '<p class="muted">尚无跟进记录。可先核实单据与付款安排。</p>')
+  $('panel').showModal()
+  $('panel').scrollTop=0
+}
+$('rows').addEventListener('click',event=>{
+  const target=event.target.closest('button')
+  if(!target)return
+  if(target.id==='reset') {
+    mode=0
+    band=-1
+    render()
+    $('modes').firstElementChild.focus()
+  } else showClient(clients.find(c=>c.id===target.dataset.id))
+})
+$('closeDetail').addEventListener('click',()=>$('panel').close())
+render()
+</script>
+</body>
+</html>

@@ -213,3 +213,11 @@ dd{font-size:clamp(20px,2.1vw,28px);font-weight:670;color:var(--pine)}
  *,*::before,*::after{transition:none!important}
 }
 @media(min-width:1060px){.hello p span{display:block}}
+.cloud-dashboard{--wash:#dfedfa;--type:#215985}
+.acp-room{--wash:#dcf2ec;--type:#176556}
+@media(max-width:410px){
+  .filters button{padding-inline:7px}
+}
+@media(max-width:360px){
+  .filters button{font-size:12px;padding-inline:5px}
+}
