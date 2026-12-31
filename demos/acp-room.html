@@ -275,7 +275,9 @@ function preview(plan) {
 const labels = ['点名分工','两人回应','单独追问','汇总建议']
 const state = { example:0, mode:0, step:0 }
 const last = labels.length - 1
+const feed = get('messages')
 let timer = null
+let playbackTop = 0
 get('cast').innerHTML = ['front','qa','review'].map(avatar).join('')
 get('steps').innerHTML = labels.map((text,i) =>
   '<li><button type="button"><span class="num">' + (i+1) + '</span>' + text + '</button></li>').join('')
@@ -314,9 +316,9 @@ function render() {
     html += entry('review',item.summary,true) +
       '<div class="checklist" aria-label="验收清单">' + item.checks.map(text=>'<span>'+text+'</span>').join('') + '</div>'
   }
-  const feed = get('messages')
   feed.innerHTML = html
   feed.scrollTop = step === 0 ? 0 : feed.scrollHeight
+  playbackTop = feed.scrollTop
   get('heading').textContent = heading
   get('reason').textContent = reason
   const flow = (step < 2 ? ['提问'] : []).concat(nodes)
@@ -330,13 +332,29 @@ function render() {
   })
   get('previous').disabled = step === 0
   get('next').innerHTML = step === last ? icon('again')+'回到开头' : '下一步'+icon('right')
-  get('auto').innerHTML = timer !== null ? icon('pause')+'暂停' : icon('play')+(step === last ? '自动重播' : '自动演示')
+  updatePlayback()
   get('announcement').textContent = item.topic+'，'+(serial?'依次发言':'同轮并行')+'，第 '+(step+1)+' 步，'+heading+' '+reason
 }
-function pause() {
-  if (timer !== null) clearInterval(timer)
-  timer = null
+function updatePlayback() {
+  const label = state.step === last ? '自动重播' : state.step === 0 ? '自动演示' : '继续演示'
+  get('auto').innerHTML = timer !== null ? icon('pause')+'暂停' : icon('play')+label
 }
+function pause() {
+  if (timer === null) return
+  clearInterval(timer)
+  timer = null
+  updatePlayback()
+}
+// 第一步从顶部开始。以当前步骤的实际滚动位置为准，忽略脚本定位触发的滚动。
+function pauseForReading() {
+  if (timer === null) return
+  const top = Math.max(0, feed.scrollTop)
+  if (Math.abs(top - playbackTop) > 2 && top + feed.clientHeight < feed.scrollHeight - 2) {
+    pause()
+    get('announcement').textContent = '演示已暂停，阅读后可重新播放。'
+  }
+}
+feed.addEventListener('scroll', pauseForReading, { passive:true })
 function jump(step) {
   pause()
   state.step = Math.min(last, Math.max(0,step))
@@ -357,22 +375,36 @@ jumps.forEach((button,i)=>button.addEventListener('click',()=>jump(i)))
 get('previous').addEventListener('click',()=>jump(state.step-1))
 get('next').addEventListener('click',()=>jump(state.step===last ? 0 : state.step+1))
 get('auto').addEventListener('click',()=>{
-  if (timer !== null) {
-    pause()
-  } else {
-    if (state.step === last) state.step=0
-    timer=setInterval(()=>{
-      state.step++
-      if (state.step===last) pause()
-      render()
-    },5500)
+  if (timer !== null) return pause()
+  if (state.step === last) {
+    state.step = 0
+    render()
   }
-  render()
+  // 继续播放时保留原文和阅读位置，等下一步才更新对话。
+  playbackTop = feed.scrollTop
+  timer = setInterval(()=>{
+    if (document.hidden) return pause()
+    // 触屏滚动的 scroll 事件可能晚于本次计时器回调。
+    pauseForReading()
+    if (timer === null) return
+    state.step++
+    if (state.step === last) pause()
+    render()
+  },5500)
+  updatePlayback()
 })
 document.addEventListener('visibilitychange',()=>{
-  if (document.hidden && timer!==null) { pause(); render() }
+  if (document.hidden) pause()
 })
 render()
+</script>
+<script>
+{
+  const returnLink = document.querySelector('a[href="../#projects"]')
+  const home = location.protocol === 'file:' ? '../index.html' : '../'
+  const tag = new URLSearchParams(location.search).get('tag') === 'app' ? '?tag=app' : ''
+  returnLink.href = home + tag + '#card-acp-room'
+}
 </script>
 </body>
 </html>

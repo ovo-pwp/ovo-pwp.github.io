@@ -29,6 +29,8 @@ class Portfolio(HTMLParser):
             self.links.append(a["href"])
             if self.current:
                 self.cards[self.current]["links"].append(a["href"])
+        if "srcset" in a:
+            self.assets.extend(candidate.strip().split()[0] for candidate in a["srcset"].split(","))
         if tag == "img" or (tag == "script" and "src" in a):
             self.assets.append(a["src"])
             if tag == "img" and self.current:
@@ -69,7 +71,12 @@ class PortfolioTests(unittest.TestCase):
                 }.get(slug, f"https://ovo-pwp.github.io/{slug}/")
                 self.assertIn(repo, card["links"])
                 self.assertIn(live, card["links"])
-                self.assertIn(f"assets/{slug}.png", card["images"])
+                self.assertIn(f"card-{slug}", self.page.ids)
+                self.assertIn(f"assets/{slug}.png", card["links"])
+                self.assertNotIn(f"assets/{slug}.png", card["images"])
+                preview = f"assets/{slug}-preview.webp"
+                self.assertIn(preview, card["images"])
+                self.assertLess((ROOT / preview).stat().st_size, (ROOT / f"assets/{slug}.png").stat().st_size)
                 self.assertTrue(any(link.startswith(repo + "/blob/") for link in card["links"]))
 
     def test_assets_and_links(self):
@@ -82,6 +89,15 @@ class PortfolioTests(unittest.TestCase):
                 self.assertTrue(path.is_relative_to(ROOT))
                 self.assertTrue(path.is_file() and path.stat().st_size > 0, link)
 
+    def test_mobile_gallery_and_responsive_art(self):
+        card = self.page.cards["mindharbor"]
+        for name in ["bloom-calendar.png", "garden-sprout.png", "garden-sounds.png"]:
+            self.assertIn("assets/" + name, card["images"])
+            self.assertIn("assets/" + name, card["links"])
+        for name in ["desk-small.webp", "desk-medium.webp", "desk.webp", "harbor-art-small.webp"]:
+            self.assertIn("assets/" + name, self.page.assets)
+        self.assertLess((ROOT / "assets/desk-small.webp").stat().st_size, 100_000)
+        self.assertLess((ROOT / "assets/harbor-art-small.webp").stat().st_size, 100_000)
 
     def test_demos_are_standalone(self):
         for filename, repo in [("receivables", "cloud-dashboard"), ("acp-room", "acp-room")]:
@@ -89,6 +105,7 @@ class PortfolioTests(unittest.TestCase):
             html = (ROOT / "demos" / (filename + ".html")).read_text(encoding="utf-8")
             demo.feed(html)
             self.assertIn("../#projects", demo.links)
+            self.assertIn(f"#card-{repo}", html)
             self.assertIn("https://github.com/ovo-pwp/" + repo, demo.links)
             self.assertTrue(all(url.startswith("data:") for url in demo.assets))
             for operation in ["fetch(", "WebSocket(", "XMLHttpRequest", "localStorage.", "sessionStorage."]:

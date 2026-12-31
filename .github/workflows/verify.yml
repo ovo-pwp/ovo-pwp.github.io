@@ -11,4 +11,5 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check app.js
+      - run: node --test tests/acp-playback.test.cjs
       - run: python3 -m unittest discover -s tests -v

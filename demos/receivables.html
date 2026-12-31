@@ -415,5 +415,13 @@ $('rows').addEventListener('click',event=>{
 $('closeDetail').addEventListener('click',()=>$('panel').close())
 render()
 </script>
+<script>
+{
+  const returnLink = document.querySelector('a[href="../#projects"]')
+  const home = location.protocol === 'file:' ? '../index.html' : '../'
+  const tag = new URLSearchParams(location.search).get('tag') === 'app' ? '?tag=app' : ''
+  returnLink.href = home + tag + '#card-cloud-dashboard'
+}
+</script>
 </body>
 </html>
