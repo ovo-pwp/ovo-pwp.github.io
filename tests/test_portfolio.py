@@ -93,3 +93,11 @@ class PortfolioTests(unittest.TestCase):
             self.assertTrue(all(url.startswith("data:") for url in demo.assets))
             for operation in ["fetch(", "WebSocket(", "XMLHttpRequest", "localStorage.", "sessionStorage."]:
                 self.assertNotIn(operation, html)
+
+    def test_public_portfolio_address(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        site = "https://0012.cc.cd/"
+        self.assertIn(f'<link rel="canonical" href="{site}">', source)
+        self.assertIn(f'<meta property="og:url" content="{site}">', source)
+        self.assertIn(f'<meta property="og:image" content="{site}assets/social.jpg">', source)
+        self.assertFalse((ROOT / "CNAME").exists(), "Keep GitHub Pages as the independent fallback")
