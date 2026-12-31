@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>小白的作品集 · 数据分析与 Web 开发</title>
+  <meta name="description" content="小白（ovo-pwp）的作品集。探索销售预测、共享单车、电商分层和校园数据四个交互看板，以及全栈应用心屿。">
+  <meta name="theme-color" content="#fbf9f1">
+  <meta property="og:title" content="小白的作品集 · ovo-pwp">
+  <meta property="og:description" content="四个交互看板，一座心情小岛。打开作品，查看分析过程和源码。">
+  <meta property="og:image" content="https://ovo-pwp.github.io/assets/social.jpg">
+  <meta property="og:url" content="https://ovo-pwp.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="canonical" href="https://ovo-pwp.github.io/">
+  <script>try { if (['light','dark'].includes(localStorage.getItem('ovo:theme'))) document.documentElement.dataset.theme = localStorage.getItem('ovo:theme') } catch {}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.1A9 9 0 1 1 10 3.6a7.5 7.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5a10.6 10.6 0 0 0-3.35 20.66c.53.1.72-.23.72-.51v-1.99c-2.95.65-3.57-1.24-3.57-1.24-.48-1.22-1.18-1.55-1.18-1.55-.96-.66.08-.64.08-.64 1.06.08 1.62 1.1 1.62 1.1.95 1.62 2.48 1.15 3.09.88.1-.69.37-1.15.67-1.42-2.35-.27-4.82-1.17-4.82-5.23 0-1.16.41-2.1 1.09-2.84-.11-.26-.47-1.34.11-2.8 0 0 .89-.29 2.91 1.08a10.22 10.22 0 0 1 5.3 0c2.03-1.37 2.91-1.08 2.91-1.08.58 1.46.22 2.54.11 2.8a4.07 4.07 0 0 1 1.09 2.84c0 4.07-2.48 4.96-4.84 5.22.38.33.72.98.72 1.99v2.88c0 .29.19.62.73.51A10.6 10.6 0 0 0 12 1.5Z"/></symbol>
+  <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m6 4V8m6 8V5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</svg>
+  <a class="skip" href="#projects">直接看作品</a>
+  <header>
+    <div class="wrap mast">
+      <a href="#top" class="identity" aria-label="小白的作品集，回到顶部">
+        <img src="assets/mark.svg" alt="" width="40" height="40">
+        <strong>小白</strong><span>ovo-pwp</span>
+      </a>
+      <nav aria-label="页面导航" id="nav">
+        <a href="#projects">精选作品</a><a href="#skills">技术栈</a><a href="#about">关于我</a>
+      </nav>
+      <div class="head-tools">
+        <a href="https://github.com/ovo-pwp" aria-label="小白的 GitHub 主页" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg></a>
+        <button class="theme" type="button" hidden aria-label="切换主题"><svg class="i" aria-hidden="true"><use href="#sun"/></svg><svg class="i" aria-hidden="true"><use href="#moon"/></svg></button>
+        <button class="mobile-menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="展开导航" hidden><svg class="i" aria-hidden="true"><use href="#menu"/></svg><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="hi">
+      <div class="hello">
+        <div class="overline"><span></span>数据分析　/　Web 开发</div>
+        <h1 id="hi">你好，我是<span>小白<svg viewBox="0 0 170 18" aria-hidden="true"><path d="M4 15 Q54 -1 165 9 Q99 6 34 15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><i>。</i></h1>
+        <p>我用 Python 和 SQL 分析数据，用 Vue 和 Java 开发应用。<span>这里有四个交互看板，还有一座记录心情的小岛。</span></p>
+        <div class="hero-links">
+          <a href="#projects" class="primary">浏览作品 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#about">了解我 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+        </div>
+      </div>
+      <div class="art"><img fetchpriority="high" width="1536" height="1024" src="assets/desk.webp" alt="一只小猫趴在显示数据图表的电脑上，旁边摆着咖啡、书和雏菊"></div>
+    </section>
+    <section class="wrap works" id="projects" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">精选作品<span id="count" aria-hidden="true">05</span></h2>
+        <div class="filters" role="group" aria-label="按作品类型筛选" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="analysis" aria-pressed="false">数据分析</button>
+          <button type="button" data-filter="visual" aria-pressed="false">交互看板</button>
+          <button type="button" data-filter="app" aria-pressed="false">全栈应用</button>
+        </div>
+      </div>
+      <span class="visually-hidden" aria-live="polite" id="result"></span>
+      <div class="grid">
+        <article class="project sales-forecasting" data-type="analysis" data-slug="sales-forecasting">
+          <div class="cover">
+            <img src="assets/sales-forecasting.svg" alt="" width="640" height="410">
+            <span>数据分析</span>
+          </div>
+          <div class="inside">
+            <h3>电商订单量预测</h3>
+            <p>年末订单突然增多，简单的增长趋势能跟上吗？用同一段时间的数据，比较两种方法的预测误差。</p>
+            <div class="chips"><span>Python</span><span>SQL</span><span>回归分析</span></div>
+            <div class="actions">
+              <button type="button" class="more" aria-label="查看电商订单量预测详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="https://ovo-pwp.github.io/sales-forecasting/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/sales-forecasting" target="_blank" rel="noopener noreferrer" aria-label="查看电商订单量预测源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+            </div>
+          </div>
+          <template>
+            <div class="modal-copy">
+              <span class="overline">SALES FORECASTING</span>
+              <h2 id="dialog-title">电商订单量预测</h2>
+              <p>我用 2016 年 1 月至 2020 年 6 月的订单拟合线性趋势，把最后 6 个月留给回测。另一种做法更简单，直接用去年同月的订单数作为预测。</p>
+              <dl><div><dt>合成订单</dt><dd>10,000</dd></div><div><dt>数据跨度</dt><dd>60 个月</dd></div><div><dt>去年同月法 MAE</dt><dd>12.50 单</dd></div></dl>
+              <p>这组样本里，去年同月法的月均绝对误差是 12.50 单，线性回归为 22.98 单。11 月的差距尤其明显。样本预设了季节性，这个结果只适用于这次回测。</p>
+              <div class="modal-links">
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/sales-forecasting/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/sales-forecasting" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/sales-forecasting/blob/mian/docs/analysis.md" target="_blank" rel="noopener noreferrer">回测说明 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              </div>
+            </div>
+            <a class="full-preview" href="assets/sales-forecasting.png" target="_blank" rel="noopener" aria-label="查看电商订单量预测大图">
+              <img src="assets/sales-forecasting.png" alt="电商订单量预测操作界面" width="1490" height="983">
+            </a>
+          </template>
+        </article>
+
+        <article class="project bike-share-analysis" data-type="visual" data-slug="bike-share-analysis">
+          <div class="cover">
+            <img src="assets/bike-share-analysis.svg" alt="" width="640" height="410">
+            <span>交互看板</span>
+          </div>
+          <div class="inside">
+            <h3>共享单车骑行分析</h3>
+            <p>把一天拆成 24 个小时，比较工作日与周末的骑行节奏，找出最忙的时段。</p>
+            <div class="chips"><span>Pandas</span><span>Matplotlib</span><span>SVG</span></div>
+            <div class="actions">
+              <button type="button" class="more" aria-label="查看共享单车骑行分析详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="https://ovo-pwp.github.io/bike-share-analysis/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/bike-share-analysis" target="_blank" rel="noopener noreferrer" aria-label="查看共享单车骑行分析源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+            </div>
+          </div>
+          <template>
+            <div class="modal-copy">
+              <span class="overline">URBAN MOBILITY</span>
+              <h2 id="dialog-title">共享单车骑行分析</h2>
+              <p>先按月份和出发小时聚合行程，再将工作日与周末分别换算为组内占比。这样，即使两组的总行程数不同，也能比较一天里的出行节奏。</p>
+              <dl><div><dt>模拟骑行</dt><dd>10,268</dd></div><div><dt>早晚六小时占比</dt><dd>47.3%</dd></div><div><dt>平均时长</dt><dd>14.47 分钟</dd></div></dl>
+              <p>早上 7 点到 10 点、下午 4 点到 7 点，两个时段合计 4,856 次骑行。看板可以切换用户类型，逐点查看数值。这里的 2017 年数据来自模拟，不能用来估算真实城市的骑行需求。</p>
+              <div class="modal-links">
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/bike-share-analysis/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/bike-share-analysis" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/bike-share-analysis/blob/main/docs/analysis.md" target="_blank" rel="noopener noreferrer">数据与复算 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              </div>
+            </div>
+            <a class="full-preview" href="assets/bike-share-analysis.png" target="_blank" rel="noopener" aria-label="查看共享单车骑行分析大图">
+              <img src="assets/bike-share-analysis.png" alt="共享单车骑行分析操作界面" width="1490" height="983">
+            </a>
+          </template>
+        </article>
+
+        <article class="project mindharbor" data-type="app" data-slug="mindharbor">
+          <div class="cover">
+            <img src="assets/harbor-art.webp" alt="" width="640" height="410">
+            <span>全栈应用</span>
+          </div>
+          <div class="inside">
+            <h3>心屿 · MindHarbor</h3>
+            <p>一个记录心情、写日记、听自然声的地方。每天的心情汇成一朵花，留在月历上。</p>
+            <div class="chips"><span>Vue 3</span><span>Spring Boot</span><span>Three.js</span></div>
+            <div class="actions">
+              <button type="button" class="more" aria-label="查看心屿 · MindHarbor详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="https://yuan2026.cc.cd/" target="_blank" rel="noopener noreferrer">体验心屿 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/mindharbor" target="_blank" rel="noopener noreferrer" aria-label="查看心屿 · MindHarbor源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+            </div>
+          </div>
+          <template>
+            <div class="modal-copy">
+              <span class="overline">MINDHARBOR</span>
+              <h2 id="dialog-title">心屿 · MindHarbor</h2>
+              <p>个人用户可以在同一天记录多次心情，写图文日记或给未来的自己留封信。咨询师和管理员有各自的工作台。页面会在改动未保存时提醒，再由用户决定是否离开。</p>
+              <dl><div><dt>使用角色</dt><dd>3 种</dd></div><div><dt>心情记录</dt><dd>5 档</dd></div><div><dt>自然声练习</dt><dd>3 段</dd></div></dl>
+              <p>云端 AI、长期记忆和咨询资料共享默认关闭。AI 整理的情绪草稿需要确认才会保存。演示截图使用示例数据，在线站点由个人主机提供，休眠时可能暂时离线。请勿输入真实隐私信息。</p>
+              <div class="modal-links">
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://yuan2026.cc.cd/">体验心屿 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/mindharbor" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/mindharbor/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">界面导览 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              </div>
+            </div>
+            <a class="full-preview" href="assets/mindharbor.png" target="_blank" rel="noopener" aria-label="查看心屿 · MindHarbor大图">
+              <img src="assets/mindharbor.png" alt="心屿 · MindHarbor操作界面" width="1380" height="860">
+            </a>
+          </template>
+        </article>
+
+        <article class="project ecommerce-analytics" data-type="analysis" data-slug="ecommerce-analytics">
+          <div class="cover">
+            <img src="assets/ecommerce-analytics.svg" alt="" width="640" height="410">
+            <span>数据分析</span>
+          </div>
+          <div class="inside">
+            <h3>电商客户价值分层</h3>
+            <p>用最近购买时间、频次和金额划分五类客户，对比不同客群的人数和金额贡献。</p>
+            <div class="chips"><span>Python</span><span>RFM</span><span>NumPy</span></div>
+            <div class="actions">
+              <button type="button" class="more" aria-label="查看电商客户价值分层详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="https://ovo-pwp.github.io/ecommerce-analytics/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/ecommerce-analytics" target="_blank" rel="noopener noreferrer" aria-label="查看电商客户价值分层源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+            </div>
+          </div>
+          <template>
+            <div class="modal-copy">
+              <span class="overline">CUSTOMER ANALYTICS</span>
+              <h2 id="dialog-title">电商客户价值分层</h2>
+              <p>从 54,191 行合成交易中保留 47,938 行有效明细，按客户汇总并做分位数评分。这里的频次按有效交易明细行计数，金额按商品数量乘以单位售价计算。</p>
+              <dl><div><dt>模拟客户</dt><dd>4,454</dd></div><div><dt>高价值组人数占比</dt><dd>20.9%</dd></div><div><dt>高价值组金额占比</dt><dd>32.1%</dd></div></dl>
+              <p>高价值客户有 933 人，占客户总数的 20.9%，贡献了样本金额的 32.1%。切换客群可以同时查看评分画像、金额占比和频次矩阵。结果用来展示分析方法，不代表真实商户的收入。</p>
+              <div class="modal-links">
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/ecommerce-analytics/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/ecommerce-analytics" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/ecommerce-analytics/blob/main/docs/analysis.md" target="_blank" rel="noopener noreferrer">评分与口径 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              </div>
+            </div>
+            <a class="full-preview" href="assets/ecommerce-analytics.png" target="_blank" rel="noopener" aria-label="查看电商客户价值分层大图">
+              <img src="assets/ecommerce-analytics.png" alt="电商客户价值分层操作界面" width="1490" height="983">
+            </a>
+          </template>
+        </article>
+
+        <article class="project campus-dashboard" data-type="visual" data-slug="campus-dashboard">
+          <div class="cover">
+            <img src="assets/campus-dashboard.svg" alt="" width="640" height="410">
+            <span>交互看板</span>
+          </div>
+          <div class="inside">
+            <h3>双校区校园看板</h3>
+            <p>同样是宿舍报修，按总量和按每千名学生计算，两个校区的排名会反过来。</p>
+            <div class="chips"><span>JavaScript</span><span>SVG</span><span>CSS</span></div>
+            <div class="actions">
+              <button type="button" class="more" aria-label="查看双校区校园看板详情" aria-haspopup="dialog" hidden>项目详情 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <a class="live" href="https://ovo-pwp.github.io/campus-dashboard/" target="_blank" rel="noopener noreferrer">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              <a class="source" href="https://github.com/ovo-pwp/campus-dashboard" target="_blank" rel="noopener noreferrer" aria-label="查看双校区校园看板源码"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>源码</a>
+            </div>
+          </div>
+          <template>
+            <div class="modal-copy">
+              <span class="overline">CAMPUS INSIGHTS</span>
+              <h2 id="dialog-title">双校区校园看板</h2>
+              <p>以广西金融职业技术学院为场景，把食堂、图书馆、实训室和宿舍报修放进同一套看板。每个指标都有独立的刻度，也能按校区查看明细或导出 CSV。</p>
+              <dl><div><dt>校区</dt><dd>2 个</dd></div><div><dt>图书馆趋势</dt><dd>18 周</dd></div><div><dt>学期报修</dt><dd>661 次</dd></div></dl>
+              <p>东校区的报修总量较高。按每千名学生折算后，东校区约 48.9 次，西校区约 58.9 次。这里统计的是工单量，使用项目原有的估算与模拟数据，非校方发布。</p>
+              <div class="modal-links">
+                <a class="primary" target="_blank" rel="noopener noreferrer" href="https://ovo-pwp.github.io/campus-dashboard/">打开看板 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+                <a href="https://github.com/ovo-pwp/campus-dashboard" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>项目源码</a>
+                <a href="https://github.com/ovo-pwp/campus-dashboard/blob/main/docs/analysis.md" target="_blank" rel="noopener noreferrer">指标说明 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+              </div>
+            </div>
+            <a class="full-preview" href="assets/campus-dashboard.png" target="_blank" rel="noopener" aria-label="查看双校区校园看板大图">
+              <img src="assets/campus-dashboard.png" alt="双校区校园看板操作界面" width="1490" height="983">
+            </a>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="wrap skills" id="skills" aria-labelledby="skill-title">
+      <h2 id="skill-title">项目里的技术栈</h2>
+      <div class="tool-list">
+        <div><h3><svg class="i" aria-hidden="true"><use href="#data"/></svg>整理数据</h3><p>用 SQL 和 Pandas 清洗订单，核对汇总数据和图表里的每一个数字。</p><b>SQL　Pandas　NumPy</b></div>
+        <div><h3><svg class="i" aria-hidden="true"><use href="#chart"/></svg>分析与展示</h3><p>用时间留出法比较预测误差，把客群分布和校园指标做成可以点选的图表。</p><b>scikit-learn　Matplotlib　SVG</b></div>
+        <div><h3><svg class="i" aria-hidden="true"><use href="#code"/></svg>开发与验证</h3><p>从前端交互到后端接口，为心屿实现情绪记录、会话管理和权限控制。</p><b>Vue 3　Spring Boot　GitHub Actions</b></div>
+      </div>
+    </section>
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">关于我</h2>
+      <div>
+        <p>我是小白，在 GitHub 上叫 <a href="https://github.com/ovo-pwp">@ovo-pwp</a>。我喜欢从具体的问题出发，比如，校园里哪个时段最拥挤？预测年末订单时，直线能跟得上旺季吗？</p>
+        <p>这里的分析项目用模拟或估算数据演示方法。每个项目都附有源码和计算说明，欢迎复算，也欢迎在对应仓库提问题。</p>
+        <a class="more-projects" href="https://github.com/ovo-pwp?tab=repositories" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>更多 GitHub 项目 <svg class="i" aria-hidden="true"><use href="#outside"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="identity" href="#top"><img width="28" height="28" src="assets/mark.svg" alt="">小白 · ovo-pwp</a><a href="#top">回到顶部 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <button class="dismiss" type="button" aria-label="关闭详情" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

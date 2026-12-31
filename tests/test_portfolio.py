@@ -1,0 +1,76 @@
+"""Offline checks for the published portfolio. Run from the repository root."""
+from html.parser import HTMLParser
+from pathlib import Path
+import unittest
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Portfolio(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cards = {}
+        self.current = None
+        self.ids, self.filters, self.links, self.assets = set(), set(), [], []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag == "article":
+            self.current = a["data-slug"]
+            if self.current in self.cards:
+                raise ValueError("Duplicate project slug")
+            self.cards[self.current] = dict(category=a["data-type"], links=[], images=[])
+        if "data-filter" in a:
+            self.filters.add(a["data-filter"])
+        if tag == "a":
+            self.links.append(a["href"])
+            if self.current:
+                self.cards[self.current]["links"].append(a["href"])
+        if tag == "img" or (tag == "script" and "src" in a):
+            self.assets.append(a["src"])
+            if tag == "img" and self.current:
+                self.cards[self.current]["images"].append(a["src"])
+        if tag == "link" and a.get("rel") in ("icon", "stylesheet"):
+            self.assets.append(a["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "article":
+            self.current = None
+
+
+class PortfolioTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = Portfolio()
+        cls.page.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+
+    def test_filter_categories_and_ids(self):
+        cards = self.page.cards
+        self.assertEqual(len(cards), 5)
+        self.assertEqual(self.page.filters, {"all"} | {x["category"] for x in cards.values()})
+        for href in self.page.links:
+            if href.startswith("#"):
+                self.assertIn(href[1:], self.page.ids)
+
+    def test_each_project_has_preview_source_and_method(self):
+        for slug, card in self.page.cards.items():
+            with self.subTest(project=slug):
+                repo = f"https://github.com/ovo-pwp/{slug}"
+                live = "https://yuan2026.cc.cd/" if slug == "mindharbor" else f"https://ovo-pwp.github.io/{slug}/"
+                self.assertIn(repo, card["links"])
+                self.assertIn(live, card["links"])
+                self.assertIn(f"assets/{slug}.png", card["images"])
+                self.assertTrue(any(link.startswith(repo + "/blob/") for link in card["links"]))
+
+    def test_assets_and_links(self):
+        for link in self.page.assets + self.page.links + ["assets/social.jpg", "assets/preview.jpg"]:
+            url = urlsplit(link)
+            if url.netloc:
+                self.assertEqual(url.scheme, "https")
+            elif url.path:
+                path = (ROOT / url.path).resolve()
+                self.assertTrue(path.is_relative_to(ROOT))
+                self.assertTrue(path.is_file() and path.stat().st_size > 0, link)
